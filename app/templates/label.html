@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Label {{ asset.asset_code }}{% endblock %}
+{% block content %}
+<div class="label-sheet">
+  <div class="label">
+    <img src="{{ url_for('main.qr_png', code=asset.asset_code) }}" alt="QR code for {{ asset.asset_code }}">
+    <div>
+      <div class="label-code">{{ asset.asset_code }}</div>
+      <div>{{ asset.name }}</div>
+      <div class="muted">{{ asset.location }}</div>
+      <div class="muted small">Property of Maltepe Univ. CEN Lab</div>
+    </div>
+  </div>
+  <p class="muted small no-print">Encoded payload: <code>{{ payload }}</code></p>
+  <button class="primary no-print" onclick="window.print()">Print label</button>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Assets{% endblock %}
+{% block content %}
+<h1>Assets</h1>
+<section class="card">
+  <h2>Register a new asset</h2>
+  <form id="new-asset" class="row">
+    <input name="asset_code" placeholder="LAB-XXX-00" required>
+    <input name="name" placeholder="Name" required>
+    <input name="category" placeholder="Category">
+    <input name="location" placeholder="Location">
+    <button class="primary">Register</button>
+  </form>
+  <p id="new-asset-msg" class="muted"></p>
+</section>
+<section class="card">
+  <table>
+    <thead><tr><th>Code</th><th>Name</th><th>Category</th><th>Location</th><th>Status</th><th>QR token (first 6)</th><th></th></tr></thead>
+    <tbody>
+    {% for a in assets %}
+      <tr>
+        <td><code>{{ a.asset_code }}</code></td><td>{{ a.name }}</td><td>{{ a.category }}</td>
+        <td>{{ a.location }}</td><td><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+        <td><code>{{ a.qr_token[:6] }}…</code></td>
+        <td><a href="{{ url_for('main.label', code=a.asset_code) }}">Label</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('new-asset').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  const r = await api('POST', '/api/assets', body);
+  const msg = document.getElementById('new-asset-msg');
+  if (r.ok) { location.reload(); } else { msg.textContent = r.data.error; msg.className = 'error'; }
+});
+</script>
+{% endblock %}

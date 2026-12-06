@@ -1,0 +1,43 @@
+:root { --ink:#1d2433; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7f9; --brand:#1f3a68; --ok:#15803d; --bad:#b91c1c; --warn:#b45309; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+header.top { display:flex; align-items:center; gap:1.5rem; padding:.7rem 1.5rem; background:var(--brand); color:#fff; flex-wrap:wrap; }
+header.top a { color:#fff; text-decoration:none; opacity:.9; }
+header.top a:hover { opacity:1; text-decoration:underline; }
+.brand { font-weight:700; font-size:1.05rem; }
+header nav { display:flex; gap:1rem; }
+.who { margin-left:auto; display:flex; gap:.7rem; align-items:center; }
+button.link { background:none; border:0; color:#fff; cursor:pointer; text-decoration:underline; font:inherit; }
+main { max-width:1080px; margin:1.5rem auto; padding:0 1rem; }
+h1 { font-size:1.5rem; margin:.2rem 0 1rem; } h2 { font-size:1.1rem; margin:0 0 .8rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1rem; }
+.narrow { max-width:420px; margin:2rem auto; }
+label { display:block; margin:.6rem 0; font-weight:500; }
+input { font:inherit; padding:.5rem .6rem; border:1px solid #cbd2db; border-radius:6px; }
+label input { display:block; width:100%; margin-top:.25rem; }
+button, .button { font:inherit; padding:.5rem 1rem; border-radius:6px; border:1px solid #cbd2db; background:#fff; cursor:pointer; text-decoration:none; display:inline-block; color:var(--ink); }
+.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+.row { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.6rem 0; }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); }
+th { font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+table.compact td { font-size:.85rem; padding:.3rem .4rem; }
+.muted { color:var(--muted); } .small { font-size:.8rem; }
+.ok { color:var(--ok); font-weight:600; } .error { color:var(--bad); font-weight:600; }
+.flash { padding:.6rem 1rem; border-radius:6px; margin-bottom:1rem; } .flash.error { background:#fee2e2; }
+.badge { display:inline-block; padding:.1rem .55rem; border-radius:999px; font-size:.8rem; font-weight:600; background:#eef; }
+.badge-available { background:#dcfce7; color:var(--ok); } .badge-loaned { background:#fee2e2; color:var(--bad); }
+.badge-maintenance { background:#fef3c7; color:var(--warn); } .badge-retired { background:#e5e7eb; color:var(--muted); }
+.role { padding:.05rem .4rem; border-radius:4px; background:rgba(255,255,255,.2); font-size:.75rem; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1rem; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem; } .stat b { display:block; font-size:1.8rem; } .stat span { color:var(--muted); text-transform:capitalize; }
+tr.overdue td { background:#fff5f5; }
+tr.act-ACCESS_DENIED td, tr.act-SCAN_INVALID td, tr.act-LOGIN_FAILED td, tr.act-CHECKOUT_REJECTED td { background:#fff7ed; }
+dl { display:grid; grid-template-columns:7rem 1fr; gap:.3rem .8rem; } dt { color:var(--muted); } dd { margin:0; }
+.scan-layout { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
+#reader { width:100%; min-height:260px; background:#111; border-radius:8px; overflow:hidden; }
+.file input { display:inline; width:auto; border:0; padding:0; }
+.label-sheet { background:#fff; padding:1.5rem; border-radius:10px; border:1px solid var(--line); max-width:520px; }
+.label { display:flex; gap:1rem; align-items:center; border:2px dashed #9ca3af; padding:.8rem; border-radius:8px; }
+.label img { width:170px; height:170px; } .label-code { font:700 1.3rem ui-monospace, monospace; }
+@media (max-width: 720px) { .scan-layout, .stats { grid-template-columns:1fr 1fr; } .scan-layout { grid-template-columns:1fr; } }
+@media print { header, .no-print { display:none; } body { background:#fff; } .label-sheet { border:0; } }

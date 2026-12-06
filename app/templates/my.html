@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My loans{% endblock %}
+{% block content %}
+<h1>My loans</h1>
+<section class="card">
+{% if loans %}
+  <table><thead><tr><th>Asset</th><th>Name</th><th>Checked out</th><th>Due</th><th>Returned</th></tr></thead><tbody>
+  {% for l in loans %}<tr><td><code>{{ l.asset_code }}</code></td><td>{{ l.name }}</td><td>{{ l.checked_out_at }}</td><td>{{ l.due_at }}</td><td>{{ l.returned_at or '—' }}</td></tr>{% endfor %}
+  </tbody></table>
+{% else %}<p class="muted">You have not borrowed anything yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  {% for s in ['available','loaned','maintenance','retired'] %}
+  <div class="stat stat-{{ s }}"><b>{{ counts.get(s, 0) }}</b><span>{{ s }}</span></div>
+  {% endfor %}
+</div>
+<section class="card">
+  <h2>Open loans</h2>
+  {% if open_loans %}
+  <table>
+    <thead><tr><th>Asset</th><th>Name</th><th>Borrower</th><th>Checked out (UTC)</th><th>Due (UTC)</th><th></th></tr></thead>
+    <tbody>
+    {% for r in open_loans %}
+      <tr class="{{ 'overdue' if r.overdue }}">
+        <td><code>{{ r.asset_code }}</code></td><td>{{ r.name }}</td>
+        <td>{{ r.full_name }} <small class="muted">{{ r.school_no }}</small></td>
+        <td>{{ r.checked_out_at }}</td><td>{{ r.due_at }}</td>
+        <td>{% if r.overdue %}<span class="badge badge-loaned">overdue</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No asset is currently checked out.</p>{% endif %}
+</section>
+{% endblock %}
