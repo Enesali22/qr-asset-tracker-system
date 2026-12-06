@@ -6,4 +6,6 @@ cryptography>=42      # self-signed HTTPS for phone camera access (run.py --lan)
 # tests only
 pytest>=8
 requests>=2.31
-opencv-python-headless>=4.9   # decodes generated QR images in tests
+pyzbar>=0.1.9                 # reference QR decoder in tests (needs: brew install zbar)
+opencv-python-headless>=4.9   # second decoder, experiment E1 only
+matplotlib>=3.8               # charts for the report
