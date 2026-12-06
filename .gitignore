@@ -4,3 +4,4 @@ instance/
 .venv/
 .pytest_cache/
 evidence/tmp/
+evidence/git_log.txt

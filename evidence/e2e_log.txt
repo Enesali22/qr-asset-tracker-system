@@ -1,0 +1,9 @@
+[21:35:42] Flask app started at http://127.0.0.1:38737 (db=/tmp/tmpkgruyzgp/e2e.db)
+[21:35:44] T16a admin camera scan decoded LAB-OSC-01 in 238 ms (click -> result shown)
+[21:35:44] T16b check-out through the scanner UI -> status 'loaned', holder shown
+[21:35:46] T16c student opens /audit -> HTTP 403
+[21:35:47] T16d 10_scan_foreign_qr: Rejected (400): not a valid asset QR code
+[21:35:49] T16d 11_scan_forged_qr: Rejected (404): unknown asset QR code
+[21:35:50] T16e check-in on iPhone 13 viewport -> status back to 'available'
+[21:35:52] audit_log action counts: ACCESS_DENIED=1, CHECKIN=1, CHECKOUT=1, LOGIN=6, LOGIN_FAILED=1, SCAN=5, SCAN_INVALID=2
+[21:35:52] assignments: [(1, 2, 1, '2026-12-06 18:35:44', '2026-12-06 18:35:50', 1)]

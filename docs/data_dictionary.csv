@@ -1,0 +1,32 @@
+table,column,type,constraints
+users,id,INTEGER,PRIMARY KEY
+users,school_no,TEXT,"UNIQUE, NOT NULL"
+users,full_name,TEXT,NOT NULL
+users,role,TEXT,NOT NULL
+users,password_hash,TEXT,NOT NULL
+users,is_active,INTEGER,"NOT NULL, DEFAULT 1"
+users,created_at,TEXT,"NOT NULL, DEFAULT datetime('now')"
+assets,id,INTEGER,PRIMARY KEY
+assets,asset_code,TEXT,"UNIQUE, NOT NULL"
+assets,name,TEXT,NOT NULL
+assets,category,TEXT,NOT NULL
+assets,location,TEXT,NOT NULL
+assets,qr_token,TEXT,"UNIQUE, NOT NULL"
+assets,status,TEXT,"NOT NULL, DEFAULT 'available'"
+assets,created_by,INTEGER,"FK → users.id ON DELETE RESTRICT, NOT NULL"
+assets,created_at,TEXT,"NOT NULL, DEFAULT datetime('now')"
+assignments,id,INTEGER,PRIMARY KEY
+assignments,asset_id,INTEGER,"FK → assets.id ON DELETE RESTRICT, NOT NULL"
+assignments,borrower_id,INTEGER,"FK → users.id ON DELETE RESTRICT, NOT NULL"
+assignments,issued_by,INTEGER,"FK → users.id ON DELETE RESTRICT, NOT NULL"
+assignments,checked_out_at,TEXT,"NOT NULL, DEFAULT datetime('now')"
+assignments,due_at,TEXT,NOT NULL
+assignments,returned_at,TEXT,
+assignments,received_by,INTEGER,FK → users.id ON DELETE RESTRICT
+audit_log,id,INTEGER,PRIMARY KEY
+audit_log,actor_id,INTEGER,FK → users.id ON DELETE SET NULL
+audit_log,asset_id,INTEGER,FK → assets.id ON DELETE SET NULL
+audit_log,action,TEXT,NOT NULL
+audit_log,detail,TEXT,
+audit_log,ip,TEXT,
+audit_log,created_at,TEXT,"NOT NULL, DEFAULT datetime('now')"

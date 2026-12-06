@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/proje/qr-asset-tracker
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 30 items
+
+tests/test_concurrency.py::test_T15a_same_asset_only_one_checkout_wins 
+T15a statuses: 201x1 409x19 other=[]
+T15a latency ms: min=19.6 median=56.3 max=120.0
+PASSED
+tests/test_concurrency.py::test_T15b_different_assets_in_parallel_all_succeed 
+T15b statuses: [201, 201, 201, 201, 201, 201]
+PASSED
+tests/test_concurrency.py::test_T15c_checkout_checkin_race_keeps_state_consistent 
+T15c: 201x35 200x34 409x31; final=loaned, open=1
+PASSED
+tests/test_cycle2_regression.py::test_T01_register_asset PASSED
+tests/test_cycle2_regression.py::test_T02_list_assets PASSED
+tests/test_cycle2_regression.py::test_T03_qr_png_streamed PASSED
+tests/test_cycle2_regression.py::test_T04_qr_is_optically_decodable PASSED
+tests/test_cycle3.py::test_T05_every_asset_has_a_unique_qr PASSED
+tests/test_cycle3.py::test_T06_scan_resolves_asset PASSED
+tests/test_cycle3.py::test_T07_invalid_qr_rejected_and_logged[https://example.com/promo-400] PASSED
+tests/test_cycle3.py::test_T07_invalid_qr_rejected_and_logged[LAB-OSC-01-400] PASSED
+tests/test_cycle3.py::test_T07_invalid_qr_rejected_and_logged[-400] PASSED
+tests/test_cycle3.py::test_T07_invalid_qr_rejected_and_logged['; DROP TABLE assets; ---400] PASSED
+tests/test_cycle3.py::test_T07_invalid_qr_rejected_and_logged[https://qrat.test/a/AAAAAAAAAAAAAAAAAAAAAA-404] PASSED
+tests/test_cycle3.py::test_T08_checkout_links_asset_to_user PASSED
+tests/test_cycle3.py::test_T09_checkin_closes_assignment PASSED
+tests/test_cycle3.py::test_T10_invalid_state_transitions PASSED
+tests/test_cycle3.py::test_T11a_anonymous_gets_401[GET-/api/assets-None] PASSED
+tests/test_cycle3.py::test_T11a_anonymous_gets_401[GET-/api/scan?data=x-None] PASSED
+tests/test_cycle3.py::test_T11a_anonymous_gets_401[POST-/api/assets-body2] PASSED
+tests/test_cycle3.py::test_T11a_anonymous_gets_401[POST-/api/assets/LAB-OSC-01/checkout-body3] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[POST-/api/assets-body0] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[POST-/api/assets/LAB-OSC-01/checkout-body1] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[POST-/api/assets/LAB-OSC-01/checkin-None] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[GET-/api/qr/LAB-OSC-01-None] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[GET-/api/assets/LAB-OSC-01/history-None] PASSED
+tests/test_cycle3.py::test_T11b_student_gets_403_and_is_logged[GET-/audit-None] PASSED
+tests/test_cycle3.py::test_T12_login_and_password_storage PASSED
+tests/test_cycle3.py::test_T13_post_without_csrf_token_is_refused PASSED
+tests/test_cycle3.py::test_T14_foreign_keys_enforced PASSED
+
+============================= 30 passed in 15.17s ==============================

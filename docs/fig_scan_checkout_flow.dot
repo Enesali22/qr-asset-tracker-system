@@ -1,0 +1,24 @@
+
+digraph F {
+  rankdir=TB; graph [fontname="Helvetica", nodesep=0.3, ranksep=0.3, pad=0.15];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", fillcolor="white", color="#8a94a6"];
+  edge [fontname="Helvetica", fontsize=8.5, color="#555555"];
+  a [label="Camera frame decoded by html5-qrcode"];
+  b [label="GET /api/scan?data=<decoded text>"];
+  c [label="Logged in?", shape=diamond, fillcolor="#f7f7f7"];
+  d [label="Matches …/a/<22-char token>?", shape=diamond, fillcolor="#f7f7f7"];
+  e [label="Token in assets table?", shape=diamond, fillcolor="#f7f7f7"];
+  f [label="Show asset, status, holder\n(actions only for admin)", fillcolor="#eafaf5"];
+  g [label="POST /api/assets/<code>/checkout\n+ X-CSRF-Token, school_no, days"];
+  h [label="role = admin and CSRF valid?", shape=diamond, fillcolor="#f7f7f7"];
+  i [label="BEGIN IMMEDIATE\nUPDATE assets SET status='loaned'\nWHERE id=? AND status='available'"];
+  j [label="1 row changed?", shape=diamond, fillcolor="#f7f7f7"];
+  k [label="INSERT assignments (asset, borrower, issued_by, due)\naudit CHECKOUT · COMMIT → 201", fillcolor="#eafaf5"];
+  x1 [label="401", fillcolor="#fdecec"]; x2 [label="400 + SCAN_INVALID", fillcolor="#fdecec"];
+  x3 [label="404 + SCAN_INVALID", fillcolor="#fdecec"]; x4 [label="403 + ACCESS_DENIED", fillcolor="#fdecec"];
+  x5 [label="ROLLBACK → 409\n+ CHECKOUT_REJECTED", fillcolor="#fdecec"];
+  a->b->c; c->d [label="yes"]; c->x1 [label="no"]; d->e [label="yes"]; d->x2 [label="no"];
+  e->f [label="yes"]; e->x3 [label="no"]; f->g->h; h->i [label="yes"]; h->x4 [label="no"];
+  i->j; j->k [label="yes"]; j->x5 [label="no (already loaned)"];
+  {rank=same; c; x1} {rank=same; d; x2} {rank=same; e; x3} {rank=same; h; x4} {rank=same; j; x5}
+}

@@ -1,0 +1,32 @@
+
+digraph G {
+  rankdir=TB; graph [fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.45, pad=0.2, newrank=true];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#8a94a6", fontname="Helvetica", fontsize=10];
+  edge [color="#555555", fontname="Helvetica", fontsize=8.5];
+
+  subgraph cluster_client { label="Presentation tier (browser)"; style="rounded,filled"; fillcolor="#eef4fc"; color="#257de0";
+    phone [label="Phone browser\n(Safari / Chrome)"];
+    laptop [label="Lab PC browser"];
+    ui [label="Jinja2 pages\nlogin · dashboard · assets\nlabels · audit · my loans"];
+    scanner [label="scan.js + html5-qrcode 2.3.8\ncamera stream → decoded text"];
+    phone -> scanner; laptop -> ui; laptop -> scanner;
+  }
+
+  subgraph cluster_app { label="Application tier (Flask 3.1, Python 3)"; style="rounded,filled"; fillcolor="#fff4ec"; color="#f47230";
+    mw [label="before_request\nload_user → check_csrf"];
+    auth [label="auth.py\nsession login · password hash\n@login_required · @role_required"];
+    views [label="views.py\n/api/assets · /api/scan\n/checkout · /checkin · /history"];
+    qrmod [label="qr.py\nrandom 128-bit token\n/a/<token> payload · PNG"];
+    dbmod [label="db.py\nFK=ON · WAL · busy_timeout\nBEGIN IMMEDIATE · audit()"];
+    mw -> auth -> views; views -> qrmod; views -> dbmod; {rank=same; qrmod; dbmod}
+  }
+
+  subgraph cluster_data { label="Data tier"; style="rounded,filled"; fillcolor="#eafaf5"; color="#00b894";
+    sqlite [label="SQLite inventory.db\nusers · assets · assignments · audit_log", shape=cylinder];
+  }
+
+  scanner -> mw [label="GET /api/scan?data=…\nPOST checkout/checkin\n(X-CSRF-Token)"];
+  ui -> mw [label="HTTPS (run.py --lan)\nsession cookie"];
+  dbmod -> sqlite [label="SQL"];
+  label = "\n"; 
+}
