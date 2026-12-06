@@ -3,7 +3,7 @@ import os
 import secrets
 from pathlib import Path
 
-from flask import Flask, g
+from flask import Flask, g, render_template
 
 from . import auth, db, views
 
@@ -31,6 +31,16 @@ def create_app(config=None):
     @app.context_processor
     def inject_user():
         return {"current_user": g.get("user")}
+
+    @app.errorhandler(403)
+    def forbidden(_e):
+        return render_template("error.html", code=403, title="Access denied",
+                               text="Your role does not allow this page. The attempt has been recorded."), 403
+
+    @app.errorhandler(404)
+    def not_found(_e):
+        return render_template("error.html", code=404, title="Not found",
+                               text="The requested page or asset does not exist."), 404
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(views.bp)
